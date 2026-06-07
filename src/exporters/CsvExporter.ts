@@ -1,0 +1,17 @@
+import { DataExporter } from "./DataExporter";
+
+export class CsvExporter extends DataExporter {
+  protected render(): void {
+    const header = "id,name,email,phone";
+
+    const rows = this.data.map(
+      (user) => `${user.id},${user.name},${user.email},${user.phone}`,
+    );
+
+    this.result = [header, ...rows].join("\n");
+  }
+
+  protected save(): void {
+    this.saveToFile("users.csv");
+  }
+}
